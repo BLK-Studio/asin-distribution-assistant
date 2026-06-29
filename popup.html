@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { width: 340px; padding: 15px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        h3 { margin-top: 0; color: #333; font-size: 16px; border-bottom: 2px solid #007bff; padding-bottom: 5px;}
+        textarea { width: 100%; height: 100px; margin-bottom: 10px; resize: none; border: 1px solid #ccc; border-radius: 4px; padding: 5px; box-sizing: border-box;}
+        button { width: 100%; padding: 10px; margin-bottom: 8px; cursor: pointer; color: white; border: none; border-radius: 4px; font-weight: bold; transition: opacity 0.2s;}
+        button:hover { opacity: 0.9; }
+        button:disabled { background-color: #cccccc !important; cursor: not-allowed; color: #666;}
+        
+        #saveBtn { background-color: #007bff; }
+        #fillBtn { background-color: #17a2b8; }
+        #startAutoBtn { background-color: #ff9800; font-size: 14px; }
+        #stopAutoBtn { background-color: #dc3545; display: none; }
+        #clearBtn { background-color: #6c757d; }
+        
+        .status { font-size: 14px; color: #d9534f; margin-bottom: 10px; font-weight: bold; text-align: center; }
+        
+        .control-panel { background: #f8f9fa; padding: 10px; border-radius: 6px; margin-bottom: 10px; border: 1px solid #e9ecef; font-size: 13px; color: #444;}
+        .control-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+        .control-row input { width: 50px; padding: 3px; border: 1px solid #ccc; border-radius: 3px; text-align: center;}
+        .platform-badge { background: #28a745; color: white; padding: 2px 6px; border-radius: 3px; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <h3>数据分析 - ASIN 队列</h3>
+    <textarea id="asinInput" placeholder="在此粘贴全部 ASIN，用逗号、空格或换行隔开..."></textarea>
+    <button id="saveBtn">📥 初始化队列 (去重并保存)</button>
+    
+    <div class="status" id="statusText">当前队列: 0 个 ASIN</div>
+
+    <div class="control-panel">
+        <div class="control-row" style="border-bottom: 1px dashed #ccc; padding-bottom: 5px; margin-bottom: 8px;">
+            <span>当前平台识别:</span>
+            <span id="platformInfo" class="platform-badge" style="background:#6c757d;">检测中...</span>
+        </div>
+        <div class="control-row">
+            <span>每次填入数量:</span>
+            <input type="number" id="batchSize" value="10">
+        </div>
+        <div class="control-row">
+            <span>搜索后等待(秒):</span>
+            <input type="number" id="delayTime" value="8" title="等待网页加载出数据的时间">
+        </div>
+    </div>
+
+    <button id="fillBtn" disabled>⚡ 手动填入下一批</button>
+    
+    <button id="startAutoBtn" disabled>🚀 开始全自动循环 (后台运作)</button>
+    <button id="stopAutoBtn">⏹️ 停止全自动任务</button>
+
+    <hr style="border:0; border-top: 1px solid #eee; margin: 15px 0;">
+    <button id="clearBtn">🗑️ 清空当前队列</button>
+
+    <script src="popup.js"></script>
+</body>
+</html>
